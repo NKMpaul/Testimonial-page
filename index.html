@@ -15,150 +15,130 @@
 
     <!--You are welcome to delete these styles or modify them in your own stylesheet -->
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+     <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-      body {
-        height: 100vh;
-        font-family: "Sora", sans-serif;
-        
-      }
+  body {
+    min-height: 100vh; /* Utilise min-height au lieu de height */
+    font-family: "Sora", sans-serif;
+    background-color: #FAFAF9; /* Un fond léger pour voir les blocs blancs */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 
-      .author-info {
-        font-size: 14px;
-        text-align: center;
-        margin-top: 16px;
-        color: rgb(55, 65, 81);
-      }
+  /* --- Container Principal --- */
+  .container {
+    display: flex;
+    flex-direction: row; /* Par défaut côte à côte */
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
 
-      .author-info a {
-        text-decoration: none;
-      }
+  /* --- Section Gauche (Texte) --- */
+  .utilisateur, .utilisateur2 {
+    width: 100%;
+    max-width: 500px;
+    margin-left: 0; /* On enlève les marges forcées */
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
 
+  .reviewers {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
 
-      .container{
-        display: flex;
-        margin-top: 100px;
+  .check-list {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .check {
+    width: 24px;
+    margin-right: 12px;
+  }
+
+  /* --- Section Droite (Cartes) --- */
+  .google-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-left: 0; /* On enlève le -100px */
+  }
+
+  .bloc-google, .bloc-meta {
+    background-color: #FFFFFF;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0px 30px 60px rgba(17, 23, 41, 0.05);
+    border-radius: 15px;
+    line-height: 1.5;
+    margin-left: 0; 
+  }
+
+  /* Petit décalage horizontal seulement sur Desktop */
+  @media (min-width: 900px) {
+    .bloc-google { margin-left: 50px; }
+    .bloc-meta { margin-left: 0px; }
+  }
+
+  .google-star, .meta-star {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .logo-google, .logo-meta {
+    height: 30px;
+  }
+
+  .STAR {
+    background-color: #F5C044;
+    text-align: center;
+    border-radius: 50%;
+    line-height: 40px;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+  }
+
+  .param {
+    color: #5b5b5e;
+  }
+
+  /* --- RESPONSIVITÉ (MOBILE) --- */
+  @media (max-width: 900px) {
+    .container {
+      flex-direction: column; /* On empile verticalement */
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    .reviewers {
+      font-size: 2rem;
+    }
+
+    .bloc-google, .bloc-meta {
+      max-width: 100%; /* Les cartes prennent toute la largeur */
+      margin-left: 0 !important;
+    }
+    
+    .google-meta {
         align-items: center;
-        padding: 20px;
-
-      }
-
-    .utilisateur{
-      width: 70%;
-      max-width: 500px;
-      margin-left: 50px;
-      margin-bottom: 20px;
-      line-height: 30px;
-
-
     }
-    .utilisateur2{
-      width: 90%;
-      max-width: 700px;
-      margin-left: 50px;
-      line-height: 35px;
-
-    }
-
-    .logo-google{
-      width: 40%;
-      max-width: 200px;
-      
-    }
-
-    .logo-meta{
-      width: 40%;
-      max-width: 200px;
-    }
-
-    
-
-    .google-meta{
-      display: inline-block;
-      margin-left: -100px;
-    }
-
-    
-    .google-star{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      
-    }
-    
-
-    .meta-star{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .check-list{
-      display: flex;
-      align-items: center;
-      
-    }
-
-    .check{
-      width: 20px;
-      margin-right: 10px;
-      height: 20px; 
-    }
-
-    .bloc-google{
-      background-color: #FFFFFF;
-      padding: 40px;
-      width: 80%;
-      max-width: 400px;
-      margin-bottom: 30px;
-      box-shadow : 0px 30px 100px 0px rgba( 17 , 23 , 41 , 0.05 );  
-      margin-left: 80%;   
-      border-radius: 15px; 
-      font-size: 1rem;
-      line-height: 30px;
- 
-    }
-
-    .bloc-meta{
-      background-color: #FFFFFF;
-      padding: 40px;
-      width: 80%;
-      max-width: 400px;
-      margin-top: 30px; 
-      box-shadow : 0px 30px 100px 0px rgba( 17 , 23 , 41 , 0.05 );
-      border-radius: 15px; 
-      font-size: 1rem; 
-      margin-left: 40%; 
-      line-height: 30px;
-  
-        
-    }
-
-
-    .reviewers{
-      font-size: 2.25rem;
-      margin-bottom: 20px;
-
-    }
-
-    .STAR{
-      background-color: #F5C044;
-      text-align: center;
-      border-radius: 50%;
-      padding: 5px;
-      width: 50%;
-      max-width: 40px;
-      margin-bottom: 20px;
-    }
-
-    .param{
-      color: #5b5b5e;
-    }
-
+  }
+</style>
     </style>
   </head>
   <body>
